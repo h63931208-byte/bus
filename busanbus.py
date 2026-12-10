@@ -1162,63 +1162,12 @@ def render_line_visibility_menu(stop: Record, live: bool, base_url: str) -> None
             )
 
 
-def render_base_url() -> None:
-    st.markdown("Busan BIMS API를 사용합니다.")
-    st.markdown(
-        f'<div style="font-size:0.8rem;color:#9ca3af;word-break:break-all;">{html.escape(DEFAULT_BASE_URL)}</div>',
-        unsafe_allow_html=True,
-    )
-    markup = """
-    <style>
-      body { margin: 0; font-family: "Source Sans", "Source Sans Pro", sans-serif; }
-      button {
-        width: 100%; height: 38px; border-radius: 8px; cursor: pointer;
-        border: 1px solid rgba(128,128,128,0.5); background: #31333F; color: #fff; font-size: 14px;
-      }
-      button:hover { border-color: #ff4b4b; color: #ff4b4b; }
-      #msg { margin-top: 6px; font-size: 12px; min-height: 16px; }
-    </style>
-    <button id="copy-btn">URL 복사하기</button>
-    <div id="msg"></div>
-    <script>
-      const url = __URL__;
-      const msg = document.getElementById("msg");
-      function done() {
-        msg.style.color = "#21c354";
-        msg.textContent = "URL이 클립보드에 복사되었습니다.";
-      }
-      function fallbackCopy() {
-        const area = document.createElement("textarea");
-        area.value = url;
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        try {
-          document.execCommand("copy");
-          done();
-        } catch (err) {
-          msg.style.color = "#ef4444";
-          msg.textContent = "복사에 실패했습니다. 주소를 직접 선택해 복사해 주세요.";
-        }
-        document.body.removeChild(area);
-      }
-      document.getElementById("copy-btn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(url);
-          done();
-        } catch (error) {
-          fallbackCopy();
-        }
-      });
-    </script>
-    """.replace("__URL__", json.dumps(DEFAULT_BASE_URL))
-    try:
-        import streamlit.components.v1 as components
+API_INFO_URL = "https://data.busan.go.kr/bdip/opendata/detail.do?publicdatapk=15092750&uuid=a4f3574b-95b5-42a9-bbb2-7c0d2d2b1866#/n"
 
-        components.html(markup, height=80)
-    except Exception:
-        st.code(DEFAULT_BASE_URL, language=None)
+
+def render_base_url() -> None:
+    st.markdown("부산광역시 버스정보시스템(BIMS) 공공 API 데이터를 사용합니다.")
+    st.link_button("API 안내 페이지 열기", API_INFO_URL, width="stretch")
 
 
 def compute_bearing_deg(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
